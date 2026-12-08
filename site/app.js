@@ -86,14 +86,15 @@ function applyKline(update) {
   if(c.time<tail.time)return;
   if(c.time>tail.time+interval){restart("Gap detected; resynchronizing");return;}
   if(c.time===tail.time){
+    if(tail.finalized&&!closed)return;
     // A buffered partial event may be older than the REST snapshot. Wait until its
     // cumulative volume catches up; finalized events are authoritative.
     if(!closed&&c.volume<tail.volume)return;
     latest[latest.length-1]=c;
   }else{
-    latest.push(c);
     // Do not infer final OHLC from a provisional candle after a missing close.
     if(!tail.finalized){restart("Missing candle close; resynchronizing");return;}
+    latest.push(c);
   }
   c.finalized=closed;
   lastEvent=eventTime;lastSuccess=Date.now();
@@ -114,6 +115,8 @@ function connect(){
   const token=++generation;
   synced=false;pendingKline=null;lastKline=Date.now();lastTrade=0;lastTradeId=-1;lastEvent=0;
   feed("Connecting / synchronizing");
+  // Load history even if the WebSocket handshake fails; reconcile again on open.
+  if(!latest.length)void snapshot(token);
   const socket=new WebSocket(stream);ws=socket;
   socket.onopen=async()=>{
     // Open the stream first; buffer its latest candle while REST loads.
