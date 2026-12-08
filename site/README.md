@@ -11,3 +11,5 @@ Validation: `node tests/dashboard.test.js` (no dependencies). The 39 synthetic a
 Publication: repository public, owner reports https://dvpot.github.io/BFL/ opens and receives observed chart updates. The workflow publishes site/ via GitHub Actions. Independent live access failed in the current execution environment; see docs/STATUS.md. No secrets or unreleased estimates may enter the public repository or site.
 
 Sources: https://developers.binance.com/en/docs/products/spot/rest-api ; https://developers.binance.com/docs/binance-spot-api-docs/web-socket-streams ; https://tradingview.github.io/lightweight-charts/docs/5.0 ; https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site .
+
+Scope update: the fixed retrospective sample is paused. The cumulative chart remains one view with both observed and completed estimated series. It does not create or display active/future price estimates. Archive checks are described in ../docs/ARCHIVE_INTEGRITY.md. The prior 39 synthetic assertions remain relevant; archive guard has separate tests.

@@ -37,7 +37,10 @@
 - Owner asked about real-time +4h estimates. Under methodology v0.2 the 30-day checkpoint is not a prerequisite for considering a separate prospective study. The public dashboard must not display estimates for active or future windows. Any prospective educational evaluation would require verified sealed storage, independent pre-window timing, delayed disclosure and cutoff provenance; these prerequisites are not verified. No prospective run, active estimate or research scheduler created.
 
 ## Next
-1. Verify actual chart library rendering, network reconnect and recovery in a network-enabled browser. Node CI test-and-deploy has succeeded.
-2. Continue the fixed historical sample in [RETROSPECTIVE_PLAN.md](RETROSPECTIVE_PLAN.md): next window 2026-11-08 08:00–12:00 UTC. Retrieve cutoff-only Binance plugin input; freeze estimate before target retrieval; validate, score, and append a new record. Do not change prior results.
-3. Verify the unified chart after deployment: both historical records visible with recent market data, zoom-only controls, and automatic refresh of completed records. Assess cumulative metrics.
-4. Prospective study remains disabled until sealed storage, independent pre-window commitments and delayed disclosure are independently verified.
+See the current scope revision below.
+
+## Scope revision — 2026-12-08
+- Owner requested an end to automatic historical backfill and one continuous chart. Historical sample paused at 2/180; no new historical estimates created. The two records and six provenance files are retained unchanged.
+- Current work: comprehensive observed market research, cumulative chart maintenance, archive integrity and evaluation infrastructure. Prospective study remains inactive; only completed estimates are public. No real-money or trading signals.
+- GitHub metadata showed public main and protected=false at anchor 87699a252e2c80fb0b43a300d5f2ff4e91c49d89. Archive verification code and CI checks prepared; branch rules must be configured by owner. CI and real browser behavior require confirmation. Do not call the archive immutable in the absolute sense.
+- Next: verify archive CI; configure main protection/rulesets; verify observed chart and data continuity. Any separate blind educational study requires verified storage and delayed disclosure. No mandatory historical backfill or new schedule.

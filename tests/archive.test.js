@@ -1,0 +1,16 @@
+"use strict";
+const {validate}=require("../tools/check-archive.js");
+const assert=require("node:assert/strict");
+const a="20261108T0000Z-retro", b="20261108T0400Z-retro";
+const path=id=>"site/data/windows/"+id+".json";
+const old={[path(a)]:"sha-a","research/estimates/a.json":"sha-e"};
+const next={...old,[path(b)]:"sha-b"};
+assert.deepEqual(validate(old,next,[a],[a,b]),[]);
+assert.ok(validate(old,{...next,[path(a)]:"changed"},[a],[a,b]).length);
+const deleted={...next};delete deleted["research/estimates/a.json"];
+assert.ok(validate(old,deleted,[a],[a,b]).length);
+assert.ok(validate(old,next,[a],[b,a]).length);
+assert.ok(validate(old,next,[a],[a,a]).length);
+assert.ok(validate(old,next,[a],[a,"20261108T0800Z-retro"]).length);
+assert.ok(validate(old,next,[a],[]).length);
+console.log("7 archive integrity assertions passed");

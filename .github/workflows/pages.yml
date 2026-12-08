@@ -2,7 +2,7 @@ name: Deploy research dashboard
 on:
   push:
     branches: [main]
-    paths: ['site/**', 'tests/**', '.github/workflows/pages.yml']
+    paths: ['site/**', 'research/**', 'tests/**', 'tools/**', '.github/workflows/pages.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,11 +20,19 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - name: Validate dashboard with synthetic fixtures
         run: node tests/dashboard.test.js
+      - name: Verify append-only archive
+        env:
+          BASE_SHA: ${{ github.event.before }}
+        run: |
+          node tests/archive.test.js
+          node tools/check-archive.js "$BASE_SHA"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
