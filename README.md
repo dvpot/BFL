@@ -1,0 +1,13 @@
+# BTC Forecast Lab (BFL)
+
+A research-only experiment comparing AI-generated BTC/USDT OHLC estimates against observed spot market candles and simple baselines. No orders, account access, investment recommendations, trading signals or real-money activity.
+
+- Market: BTC/USDT spot; one consistent public market-data source.
+- Resolution: 15 minutes; 16 candles per four-hour research window; UTC.
+- Initial study: 30 days (180 windows, 2,880 possible candles, excluding missed windows).
+- ChatGPT is the primary research and engineering agent. Codex is optional for technical review or implementation only if explicitly authorized.
+- Only completed research windows are published. Unreleased forecasts must remain inaccessible until the entire window closes; no backdating or overwriting.
+
+See [methodology](docs/METHODOLOGY.md), [agent rules](AGENTS.md), [project prompt](docs/PROJECT_INSTRUCTIONS.md), [handoff](docs/BOOTSTRAP.md), and [dashboard](site/README.md).
+
+Status: bootstrap; the dataset is empty, no study runs or scheduler have been started, and no site has been published. GitHub Pages deployment and live data access require verification. Use a local read-only preview until publication is approved.
