@@ -27,15 +27,16 @@ function draw(fit=false) {
   $("metrics").textContent=metrics(r?[r]:pooled)+(!r&&conflicts?"\n"+conflicts+" overlapping records excluded from pooled metrics; individual records remain available.":"");
   if(fit&&data.actual.length)chart.timeScale().fitContent();
 }
-function quote(price) {
-  pendingPrice=price;
+function quote(price,source,sourceTime) {
+  pendingPrice={price,source,sourceTime};
   if(!quoteFrame)quoteFrame=requestAnimationFrame(()=>{
     quoteFrame=0;
-    $("quote").textContent=pendingPrice.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+    $("quote").textContent=pendingPrice.price.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+    $("quote-source").textContent=pendingPrice.source+" · "+new Date(pendingPrice.sourceTime).toISOString();
   });
 }
 function feed(label) {
-  $("feed").textContent=label+(lastSuccess?" · "+new Date(lastSuccess).toISOString():"");
+  $("feed").textContent=label+(lastEvent?" · kline event "+new Date(lastEvent).toISOString():"")+(lastSuccess?" · received "+new Date(lastSuccess).toISOString():"");
 }
 function parseREST(raw) {
   if(!Array.isArray(raw)||!raw.length)throw Error("Invalid response");
@@ -63,7 +64,7 @@ async function snapshot(token) {
     latest=next;
     lastSuccess=Date.now();
     const stale=now()-(latest.at(-1).time+interval)>30;
-    if(!lastTrade)quote(latest.at(-1).close);
+    if(!lastTrade)quote(latest.at(-1).close,"REST candle close (may be provisional); candle open",latest.at(-1).time*1000);
     if(!selected)draw(fit);
     if(stale){feed("Stale REST snapshot");return false;}
     $("error").textContent="";
@@ -141,8 +142,8 @@ function connect(){
         applyKline(update);
       }else if(payload.e==="aggTrade"&&payload.s==="BTCUSDT"){
         const price=Number(payload.p),id=Number(payload.a);
-        if(!Number.isFinite(price)||price<=0||!Number.isSafeInteger(id)||id<=lastTradeId)return;
-        lastTradeId=id;lastTrade=Date.now();quote(price);
+        if(!Number.isFinite(price)||price<=0||!Number.isSafeInteger(id)||id<=lastTradeId||!Number.isFinite(payload.T))return;
+        lastTradeId=id;lastTrade=Date.now();quote(price,"Last observed aggregate trade",payload.T);
       }
     }catch(e){$("error").textContent="Invalid market event: "+e.message;}
   };
