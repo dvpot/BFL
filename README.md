@@ -10,4 +10,4 @@ A research-only experiment comparing AI-generated BTC/USDT OHLC estimates agains
 
 See [methodology](docs/METHODOLOGY.md), [agent rules](AGENTS.md), [project prompt](docs/PROJECT_INSTRUCTIONS.md), [handoff](docs/BOOTSTRAP.md), and [dashboard](site/README.md).
 
-Status: bootstrap; the dataset is empty, no study runs or scheduler have been started, and no site has been published. The owner approved a public repository and public read-only GitHub Pages dashboard. Actual visibility and Pages settings still need to be changed in GitHub. Historical candles use REST; observed candles and last-trade price use public WebSocket streams. Browser integration and deployment require verification.
+Status: bootstrap; the dataset is empty, no study runs or scheduler have been started. Repository visibility is public. The owner reports the [GitHub Pages dashboard](https://dvpot.github.io/BFL/) opens and its chart updates. Historical candles use REST; observed candles and last-trade price use public WebSocket streams. Independent browser integration and recovery tests remain pending.
