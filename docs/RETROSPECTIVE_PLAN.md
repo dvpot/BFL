@@ -14,3 +14,5 @@ Use the 30 complete UTC calendar days immediately preceding the UTC date of this
 
 ## Current state
 First window completed after the owner enabled the Binance ChatGPT plugin. The sample selection was registered before observing market outcomes. Historical input and target responses were retrieved separately through public Binance Spot klines with explicit time bounds; the retrospective estimate was frozen before the target query. Raw input/target responses and frozen estimate are preserved under research/. The second window was completed using the same acquisition/freeze/scoring sequence. Its input overlap agrees exactly with the first target archive. Current progress: 2/180 windows, 32/2880 matched candles. Next cutoff: 2026-11-08T08:00:00Z. The remaining 178 windows are pending; no prospective study.
+
+The 30-day checkpoint is an evaluation milestone, not a mandatory prerequisite for considering a separately verified prospective educational study. Methodology v0.2 still prohibits public active/future estimates and prospective activation before verification of its prerequisites. The historical sample selection and next cutoff remain unchanged.

@@ -29,8 +29,15 @@
 - Pooled 32 matched candles: MAE AI 70.29 vs naive 70.96; RMSE AI 90.57 vs naive 84.69 USDT. One MAE win per method; descriptive only, no skill claim.
 - Record/index/provenance verified from Git; previous record blob unchanged; 34/34 mock assertions passed again. Progress: 2/180 windows, 32/2880 candles. Real browser integration remains unverified.
 
+## Unified dashboard — 2026-12-08
+- Previous deployment [48070695395](https://github.com/dvpot/BFL/actions/runs/48070695395) succeeded for 7d02081de18c1e8233f9790a22526a8b8212f0ca.
+- Owner requested one permanent chart rather than separate per-window views. Removed the View selector. All eligible completed records and recent market observations remain loaded on one price/time scale. Latest market and Fit all history change only the visible range. Default viewport is the most recent 96 market candles when available. Newly published completed records are appended by a 60-second browser index refresh without switching views or resetting the visible range. Refresh errors retain cached records; missing or conflicting records are flagged.
+- 39/39 deterministic mock assertions passed after fetching the revised code from Git. Both actual repository records validate and combine into 32 archived actual and 32 estimated candles without duplicate timestamps. Real-browser rendering, upstream REST/WebSocket recovery, and post-deployment interaction remain unverified. The market history between the 500-candle recent REST snapshot and archived research windows may be incomplete; no fabricated candles fill that interval.
+- No new research window created during this UI-focused continuation. Sample progress remains 2/180; next historical window unchanged.
+- Owner asked about real-time +4h estimates. Under methodology v0.2 the 30-day checkpoint is not a prerequisite for considering a separate prospective study. The public dashboard must not display estimates for active or future windows. Any prospective educational evaluation would require verified sealed storage, independent pre-window timing, delayed disclosure and cutoff provenance; these prerequisites are not verified. No prospective run, active estimate or research scheduler created.
+
 ## Next
 1. Verify actual chart library rendering, network reconnect and recovery in a network-enabled browser. Node CI test-and-deploy has succeeded.
 2. Continue the fixed historical sample in [RETROSPECTIVE_PLAN.md](RETROSPECTIVE_PLAN.md): next window 2026-11-08 08:00–12:00 UTC. Retrieve cutoff-only Binance plugin input; freeze estimate before target retrieval; validate, score, and append a new record. Do not change prior results.
-3. Check the deployed dashboard with real completed historical records and assess cumulative metrics.
+3. Verify the unified chart after deployment: both historical records visible with recent market data, zoom-only controls, and automatic refresh of completed records. Assess cumulative metrics.
 4. Prospective study remains disabled until sealed storage, independent pre-window commitments and delayed disclosure are independently verified.
