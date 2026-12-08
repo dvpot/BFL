@@ -6,33 +6,26 @@ const stream = "wss://data-stream.binance.vision/stream?streams=btcusdt@kline_15
 let records = new Map(), latest = [], selected = "", chart, observed, estimated;
 let ws=null, retry=null, retries=0, snapshotBusy=false, synced=false, lastKline=0, lastTrade=0, lastTradeId=-1, lastSuccess=null, generation=0, quoteFrame=0, pendingPrice=null, pendingKline=null, lastEvent=0;
 const now = () => Math.floor(Date.now()/1000);
-function valid(c) {
-  return Number.isInteger(c.time) && c.time%interval===0 &&
-    [c.open,c.high,c.low,c.close].every(x=>Number.isFinite(x)&&x>0) &&
-    c.low<=Math.min(c.open,c.close) && c.high>=Math.max(c.open,c.close);
-}
-function seriesValid(c, start) {
-  return Array.isArray(c)&&c.length===16&&c.every((x,i)=>valid(x)&&x.time===start+i*interval);
-}
-function completed(r) {
-  return r && r.schema_version===1 && r.kind==="retrospective" &&
-    r.symbol==="BTCUSDT" && r.interval_seconds===900 &&
-    Number.isInteger(r.window_start) && r.window_start%14400===0 &&
-    r.window_end===r.window_start+14400 && r.window_end<=now() &&
-    seriesValid(r.actual,r.window_start) && seriesValid(r.estimated,r.window_start);
-}
-function metrics(r) {
-  const n=r.actual.length, err=r.actual.map((a,i)=>Math.abs(a.close-r.estimated[i].close));
-  const mean=x=>x.reduce((a,b)=>a+b,0)/x.length;
-  const baseline=Number(r.baseline_close);
-  return "n="+n+" | Close MAE: "+mean(err).toFixed(2)+" USDT | RMSE: "+Math.sqrt(mean(err.map(x=>x*x))).toFixed(2)+" | MAPE: "+(100*mean(err.map((x,i)=>x/r.actual[i].close))).toFixed(3)+"% | Direction agreement: "+(100*r.actual.filter((a,i)=>Math.sign(a.close-a.open)===Math.sign(r.estimated[i].close-r.estimated[i].open)).length/n).toFixed(1)+"% | Baseline MAE: "+(Number.isFinite(baseline)&&baseline>0?mean(r.actual.map(a=>Math.abs(a.close-baseline))).toFixed(2):"unavailable");
+const {valid}=BFLResearch;
+let pooled=[], archivedTimes=new Set(), displayTail=-Infinity, conflicts=0;
+function metrics(rs) {
+  const a=BFLResearch.score(rs),b=BFLResearch.score(rs,true);
+  if(!a)return "No non-overlapping completed study windows available.";
+  const line=(label,m)=>label+" | Close MAE "+m.closeMAE.toFixed(2)+" | RMSE "+m.closeRMSE.toFixed(2)+" | MAPE "+m.closeMAPE.toFixed(3)+"% | Direction "+m.directionAgreement.toFixed(1)+"% | High MAE "+m.highMAE.toFixed(2)+" | Low MAE "+m.lowMAE.toFixed(2)+" | Range coverage "+m.rangeCoverage.toFixed(1)+"% | Close bias "+m.closeBias.toFixed(2);
+  const hs=a.horizons.map((h,i)=>"H"+h.horizon+" ("+h.n+"): "+h.closeMAE.toFixed(2)+" / "+b.horizons[i].closeMAE.toFixed(2));
+  const start=Math.min(...rs.map(r=>r.window_start)),end=Math.max(...rs.map(r=>r.window_end));
+  const missing=(end-start)/14400-rs.length;
+  return "Retrospective | "+rs.length+" windows | "+a.n+" matched candles | "+new Date(start*1000).toISOString()+" – "+new Date(end*1000).toISOString()+" | Unrepresented windows within span: "+missing+" | Methodology: "+[...new Set(rs.map(r=>r.methodology_version))].join(", ")+
+    "\n"+line("AI",a)+"\n"+line("Naive",b)+"\nHorizon close MAE (AI / Naive, USDT): "+hs.join(" · ");
 }
 function draw(fit=false) {
   const r=records.get(selected);
-  observed.setData(r?r.actual:latest);
-  estimated.setData(r?r.estimated:[]);
-  $("metrics").textContent=r?metrics(r):"Select a completed study window when available.";
-  if(fit&&(r||latest.length))chart.timeScale().fitContent();
+  const data=r?{actual:r.actual,estimated:r.estimated}:BFLResearch.overlay(pooled,latest);
+  observed.setData(data.actual);
+  estimated.setData(data.estimated);
+  displayTail=data.actual.at(-1)?.time??-Infinity;
+  $("metrics").textContent=metrics(r?[r]:pooled)+(!r&&conflicts?"\n"+conflicts+" overlapping records excluded from pooled metrics; individual records remain available.":"");
+  if(fit&&data.actual.length)chart.timeScale().fitContent();
 }
 function quote(price) {
   pendingPrice=price;
@@ -46,6 +39,7 @@ function feed(label) {
 }
 function parseREST(raw) {
   if(!Array.isArray(raw)||!raw.length)throw Error("Invalid response");
+  if(!raw.every(x=>Array.isArray(x)&&x.length>=6&&Number.isInteger(x[0])&&x.slice(1,6).every(v=>typeof v==="string"&&v.trim()!=="")))throw Error("Invalid kline fields");
   const next=raw.map(x=>({time:Number(x[0])/1000,open:Number(x[1]),high:Number(x[2]),low:Number(x[3]),close:Number(x[4]),volume:Number(x[5])}));
   if(!next.every((c,i)=>valid(c)&&Number.isFinite(c.volume)&&c.volume>=0&&(!i||c.time===next[i-1].time+interval)))throw Error("Invalid or non-contiguous OHLC snapshot");
   return next;
@@ -64,7 +58,8 @@ async function snapshot(token) {
     if(!response.ok)throw Error("HTTP "+response.status);
     const next=parseREST(await response.json());
     if(token!==generation)return false;
-    const fit=!latest.length;
+    if(next.at(-1).time>now())throw Error("Future REST candle");
+    const fit=!latest.length&&!pooled.length;
     latest=next;
     lastSuccess=Date.now();
     const stale=now()-(latest.at(-1).time+interval)>30;
@@ -98,7 +93,7 @@ function applyKline(update) {
   }
   c.finalized=closed;
   lastEvent=eventTime;lastSuccess=Date.now();
-  if(!selected)observed.update(c);
+  if(!selected&&!archivedTimes.has(c.time)&&c.time>=displayTail){observed.update(c);displayTail=c.time;}
   feed("Live WebSocket");
 }
 function scheduleReconnect() {
@@ -116,7 +111,7 @@ function connect(){
   synced=false;pendingKline=null;lastKline=Date.now();lastTrade=0;lastTradeId=-1;lastEvent=0;
   feed("Connecting / synchronizing");
   // Load history even if the WebSocket handshake fails; reconcile again on open.
-  if(!latest.length)void snapshot(token);
+  void snapshot(token);
   const socket=new WebSocket(stream);ws=socket;
   socket.onopen=async()=>{
     // Open the stream first; buffer its latest candle while REST loads.
@@ -171,11 +166,15 @@ async function loadWindows(){
       if(typeof id!=="string"||!/^[0-9]{8}T[0-9]{4}Z(?:-[a-z0-9-]+)?$/.test(id)||records.has(id)){skipped++;continue;}
       try{
         const resp=await fetch("data/windows/"+id+".json",{cache:"no-store"});if(!resp.ok)throw Error();
-        const r=await resp.json();if(!completed(r)||r.id!==id)throw Error();
+        const r=await resp.json();if(!BFLResearch.completed(r,now())||r.id!==id)throw Error();
         records.set(id,r);const option=document.createElement("option");option.value=id;option.textContent=new Date(r.window_start*1000).toISOString()+" · retrospective";$("window").append(option);
       }catch{skipped++;}
     }
-    $("study").textContent=records.size+" completed windows"+(skipped?" · "+skipped+" invalid records skipped":"");
+    const partition=BFLResearch.partition(records.values());
+    pooled=partition.included;conflicts=partition.conflicts.length;
+    archivedTimes=new Set(pooled.flatMap(r=>r.actual.map(c=>c.time)));
+    $("study").textContent=records.size+" completed records"+(skipped?" · "+skipped+" invalid records skipped":"")+(conflicts?" · "+conflicts+" overlapping records excluded from aggregate":"");
+    if(!selected)draw(pooled.length>0);
   }catch(e){$("study").textContent="Study index unavailable: "+e.message;}
 }
 function init(){
