@@ -13,4 +13,4 @@ Use the 30 complete UTC calendar days immediately preceding the UTC date of this
 - No future or active estimates, automated research schedule or trading. Actual outputs are retrospective research only. Synthetic fixtures must never enter the public research index.
 
 ## Current state
-No historical inputs or target candles retrieved in this continuation: execution environment lacks DNS access to the market-data host, and web retrieval of its ping endpoint failed. First window pending; no result recorded. The sample selection was made before observing its market outcomes.
+First window completed after the owner enabled the Binance ChatGPT plugin. The sample selection was registered before observing market outcomes. Historical input and target responses were retrieved separately through public Binance Spot klines with explicit time bounds; the retrospective estimate was frozen before the target query. Raw input/target responses and frozen estimate are preserved under research/. Current progress: 1/180 windows, 16/2880 matched candles. Next cutoff: 2026-11-08T04:00:00Z. The remaining 179 windows are pending; no prospective study.

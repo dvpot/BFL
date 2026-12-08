@@ -15,8 +15,15 @@
 - Repeated direct HTTP attempts from the execution container to Pages and Binance market-data ping failed during DNS resolution; web retrieval also failed. No usable Binance connector was returned by the ChatGPT plugin catalog search. A Python SDK would not fix DNS failure. No market data acquired.
 - Existing Pages workflow now runs the synthetic tests under Node 22 before publishing, including test-only changes. A successful new workflow run must be verified separately. No schedules or external data access added.
 
+## First historical research record — 2026-12-08
+- Owner installed the Binance ChatGPT plugin. Verified public spot klines access with explicit start/end times; no account, keys or trading operations. Direct container DNS and real browser integration remain unverified, but historical data acquisition is no longer blocked.
+- CI/CD run [48066178903](https://github.com/dvpot/BFL/actions/runs/48066178903) succeeded for 16db3b7c78e70e0b60593051ff433a795709d283. Repeated 34 isolated JS assertions passed after the first record was prepared.
+- First retrospective record: [20261108T0000Z-retro](../site/data/windows/20261108T0000Z-retro.json), 2026-11-08 00:00–04:00 UTC. Validated 500 pre-cutoff inputs and 16 target candles. Input archive, frozen estimate and target response are stored under research/. Estimate fixed in Git object 817d4227e7fd92b612b6a1be90ec33b459c1425b at 2026-12-08T13:16:02.983Z, then target acquired at 2026-12-08T13:16:29.267Z. This sequencing is not a prospective timestamp commitment.
+- AI close MAE 100.72 USDT; naive 81.07 USDT; AI error 24.24% higher. AI RMSE 117.77 vs naive 94.41. Preserve all results, including underperformance. Single-window result is descriptive only. The AI estimate was a documented judgmental point-path heuristic, not a calibrated predictive model.
+- Sample progress: 1/180 windows, 16/2880 matched candles. 179 windows remain unrepresented. No prospective study or research scheduler enabled.
+
 ## Next
 1. Reproduce test suite in Node and verify actual chart library rendering, network reconnect and recovery in a network-enabled browser.
-2. Acquire only pre-cutoff Binance historical input for the first fixed retrospective window in [RETROSPECTIVE_PLAN.md](RETROSPECTIVE_PLAN.md); create estimates before retrieving target candles, then validate, score and publish the completed record. If source access is unavailable, keep the window pending and report the blocker; do not fabricate a record.
+2. Continue the fixed historical sample in [RETROSPECTIVE_PLAN.md](RETROSPECTIVE_PLAN.md): next window 2026-11-08 04:00–08:00 UTC. Retrieve cutoff-only Binance plugin input; freeze estimate before target retrieval; validate, score, and append a new record. Do not change prior results.
 3. Check the deployed dashboard with real completed historical records and assess cumulative metrics.
 4. Prospective study remains disabled until sealed storage, independent pre-window commitments and delayed disclosure are independently verified.
