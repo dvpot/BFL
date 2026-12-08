@@ -1,7 +1,9 @@
 # Status
 
-Bootstrap only. 15m resolution; 4h study windows; BTC/USDT spot; UTC. ChatGPT primary; Codex not connected.
+15m resolution; 4h study windows; BTC/USDT spot; UTC. ChatGPT primary; Codex not connected. First evaluation checkpoint: 30 days; extensions permitted after review.
 
-Dashboard source prepared, dataset empty. No genuine forecasts, historical study results or live market readings are stored yet. No deployment, automatic task, sealed storage or external API account configured. Browser connectivity, chart-library loading and end-to-end tests must be verified. GitHub Pages availability and publication visibility remain unverified for this account. No trading functionality.
+Owner approved public repository and public read-only dashboard. At last connector inspection repository was private. No settings mutation endpoint is available through the connected tool; owner must change visibility and select GitHub Actions as Pages source. Pages workflow prepared; deployment and URL not verified.
 
-Next: local smoke test, validation tests, and historical evaluation protocol review.
+REST history / WebSocket observed feed implementation prepared. Browser connectivity, library loading, recovery, and end-to-end behavior not verified. Dataset empty; no genuine forecasts, completed research windows, scheduler or sealed storage. No trading functionality.
+
+Next: configure Pages, validate dashboard and historical research fixtures, review results. No prospective runs until prerequisites verified.
