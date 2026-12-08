@@ -1,0 +1,151 @@
+{
+  "id": "20261108T0400Z-retro",
+  "kind": "retrospective",
+  "created_utc": "2026-12-08T13:28:01.265Z",
+  "model": "GPT-6.2",
+  "methodology_version": "0.2",
+  "data_cutoff": 1794110400,
+  "window_start": 1794110400,
+  "window_end": 1794124800,
+  "input_path": "research/inputs/20261108T0400Z-retro.json",
+  "input_blob_sha": "0a3bb9c46d3a0cc2540350d9e374840deb78552d",
+  "baseline_close": 75918.01,
+  "estimated": [
+    {
+      "time": 1794110400,
+      "open": 75918.01,
+      "high": 75946.01,
+      "low": 75884,
+      "close": 75912
+    },
+    {
+      "time": 1794111300,
+      "open": 75912,
+      "high": 75940,
+      "low": 75878,
+      "close": 75906
+    },
+    {
+      "time": 1794112200,
+      "open": 75906,
+      "high": 75934,
+      "low": 75872,
+      "close": 75900
+    },
+    {
+      "time": 1794113100,
+      "open": 75900,
+      "high": 75928,
+      "low": 75866,
+      "close": 75894
+    },
+    {
+      "time": 1794114000,
+      "open": 75894,
+      "high": 75922,
+      "low": 75860,
+      "close": 75888
+    },
+    {
+      "time": 1794114900,
+      "open": 75888,
+      "high": 75916,
+      "low": 75854,
+      "close": 75882
+    },
+    {
+      "time": 1794115800,
+      "open": 75882,
+      "high": 75910,
+      "low": 75848,
+      "close": 75876
+    },
+    {
+      "time": 1794116700,
+      "open": 75876,
+      "high": 75904,
+      "low": 75842,
+      "close": 75870
+    },
+    {
+      "time": 1794117600,
+      "open": 75870,
+      "high": 75898,
+      "low": 75842,
+      "close": 75870
+    },
+    {
+      "time": 1794118500,
+      "open": 75870,
+      "high": 75898,
+      "low": 75842,
+      "close": 75870
+    },
+    {
+      "time": 1794119400,
+      "open": 75870,
+      "high": 75898,
+      "low": 75842,
+      "close": 75870
+    },
+    {
+      "time": 1794120300,
+      "open": 75870,
+      "high": 75898,
+      "low": 75842,
+      "close": 75870
+    },
+    {
+      "time": 1794121200,
+      "open": 75870,
+      "high": 75898,
+      "low": 75842,
+      "close": 75870
+    },
+    {
+      "time": 1794122100,
+      "open": 75870,
+      "high": 75898,
+      "low": 75842,
+      "close": 75870
+    },
+    {
+      "time": 1794123000,
+      "open": 75870,
+      "high": 75898,
+      "low": 75842,
+      "close": 75870
+    },
+    {
+      "time": 1794123900,
+      "open": 75870,
+      "high": 75898,
+      "low": 75842,
+      "close": 75870
+    }
+  ],
+  "method": "ChatGPT judgmental point-path heuristic; not trained or calibrated.",
+  "features": {
+    "last_close": 75918.01,
+    "ema20": 75808.89228659158,
+    "ema50": 75815.00246509055,
+    "rsi14": 60.594740550796296,
+    "atr14": 64.21555048204621,
+    "return_4h_pct": 0.06647108026907045,
+    "return_24h_pct": 0.03208436646748858,
+    "return_48h_pct": 0.0069817030639462985,
+    "high_4h": 75928.95,
+    "low_4h": 75655.76,
+    "mean_range_4h": 60.04125,
+    "median_range_4h": 52.315,
+    "mean_volume_1h": 44.501515,
+    "mean_volume_4h": 64.112541875
+  },
+  "rationale": "The last close is near the preceding 4h high after a sharp local recovery, but 4h, 24h and 48h net changes are small; mean volume over the final hour is below the preceding 4h mean. Choose mild mean reversion toward the rounded 75870 level near the prior window open, not an extrapolation of the final rally. The eight-step path and 28 USDT wick offsets are explicit judgmental choices; resulting ranges are near the recent mean range and ATR. No evidence of calibrated predictability. The previous window's observed candles are eligible; its retrospectively created model error metrics were not used as historical features.",
+  "limitations": [
+    "Historical retrospective study; model hindsight/pretraining bias not eliminated.",
+    "Kline close timestamps precede cutoff; historical availability/latency not independently attested.",
+    "OHLCV only; no cutoff-verified macro, ETF, funding, liquidity, on-chain or news inputs.",
+    "Manually chosen path and ranges; no out-of-sample calibration. Flat closes are point estimates, not a claim of no price variation."
+  ]
+}
