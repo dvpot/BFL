@@ -1,0 +1,149 @@
+{
+  "id": "20261108T0000Z-retro",
+  "kind": "retrospective",
+  "created_utc": "2026-12-08T13:16:02.983Z",
+  "model": "GPT-6.2",
+  "methodology_version": "0.2",
+  "data_cutoff": 1794096000,
+  "window_start": 1794096000,
+  "window_end": 1794110400,
+  "input_path": "research/inputs/20261108T0000Z-retro.json",
+  "input_blob_sha": "d383aa3e31312f1536ca924385759e9f363ea098",
+  "baseline_close": 75867.59,
+  "estimated": [
+    {
+      "time": 1794096000,
+      "open": 75867.59,
+      "high": 75905,
+      "low": 75837.59,
+      "close": 75875
+    },
+    {
+      "time": 1794096900,
+      "open": 75875,
+      "high": 75915,
+      "low": 75845,
+      "close": 75885
+    },
+    {
+      "time": 1794097800,
+      "open": 75885,
+      "high": 75925,
+      "low": 75855,
+      "close": 75895
+    },
+    {
+      "time": 1794098700,
+      "open": 75895,
+      "high": 75930,
+      "low": 75865,
+      "close": 75900
+    },
+    {
+      "time": 1794099600,
+      "open": 75900,
+      "high": 75930,
+      "low": 75870,
+      "close": 75900
+    },
+    {
+      "time": 1794100500,
+      "open": 75900,
+      "high": 75930,
+      "low": 75870,
+      "close": 75900
+    },
+    {
+      "time": 1794101400,
+      "open": 75900,
+      "high": 75930,
+      "low": 75870,
+      "close": 75900
+    },
+    {
+      "time": 1794102300,
+      "open": 75900,
+      "high": 75930,
+      "low": 75870,
+      "close": 75900
+    },
+    {
+      "time": 1794103200,
+      "open": 75900,
+      "high": 75930,
+      "low": 75870,
+      "close": 75900
+    },
+    {
+      "time": 1794104100,
+      "open": 75900,
+      "high": 75930,
+      "low": 75870,
+      "close": 75900
+    },
+    {
+      "time": 1794105000,
+      "open": 75900,
+      "high": 75930,
+      "low": 75870,
+      "close": 75900
+    },
+    {
+      "time": 1794105900,
+      "open": 75900,
+      "high": 75930,
+      "low": 75870,
+      "close": 75900
+    },
+    {
+      "time": 1794106800,
+      "open": 75900,
+      "high": 75930,
+      "low": 75870,
+      "close": 75900
+    },
+    {
+      "time": 1794107700,
+      "open": 75900,
+      "high": 75930,
+      "low": 75870,
+      "close": 75900
+    },
+    {
+      "time": 1794108600,
+      "open": 75900,
+      "high": 75930,
+      "low": 75870,
+      "close": 75900
+    },
+    {
+      "time": 1794109500,
+      "open": 75900,
+      "high": 75930,
+      "low": 75870,
+      "close": 75900
+    }
+  ],
+  "method": "ChatGPT judgement, transparent point-path heuristic; not a trained model or probability forecast.",
+  "features": {
+    "last_close": 75867.59,
+    "ema20": 75782.5533796934,
+    "ema50": 75823.7108150564,
+    "rsi14": 59.163303438630656,
+    "atr14": 66.1653939034097,
+    "return_4h_pct": 0.08231626356980382,
+    "return_24h_pct": 0.031103317335579028,
+    "return_48h_pct": -0.28969084616616847,
+    "high_4h": 75924,
+    "low_4h": 75571.08,
+    "median_range_4h": 66.25,
+    "mean_range_4h": 69.7525
+  },
+  "rationale": "Recent 4h and 24h net moves are near zero despite a local recovery above both EMAs and RSI above 50. The prior 4h high is 75924. Choose a small four-step continuation toward the rounded 75900 level below the recent high, then a flat conditional point path rather than inventing a timed reversal. Thirty USDT on either side of the candle body gives 60–70 USDT per-candle ranges, comparable to recent 66.25 median range and 66.17 ATR. These are judgmental choices, not validated predictive relationships or calibrated intervals. No exogenous data used; no target-period data fetched before this estimate was fixed.",
+  "limitations": [
+    "Historical retrospective exercise; model hindsight/pretraining bias not eliminated.",
+    "Kline close timestamps precede cutoff but actual historical availability/latency not independently attested; inputs retrieved later.",
+    "OHLCV only. No cutoff-verified funding, macro, ETF, liquidity, on-chain or news inputs.",
+    "Manually chosen heuristic; no out-of-sample calibration. Flat closes after the fourth step are deliberate point estimates rather than a claim of no future variation."
+  ]
+}
