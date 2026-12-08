@@ -22,8 +22,15 @@
 - AI close MAE 100.72 USDT; naive 81.07 USDT; AI error 24.24% higher. AI RMSE 117.77 vs naive 94.41. Preserve all results, including underperformance. Single-window result is descriptive only. The AI estimate was a documented judgmental point-path heuristic, not a calibrated predictive model.
 - Sample progress: 1/180 windows, 16/2880 matched candles. 179 windows remain unrepresented. No prospective study or research scheduler enabled.
 
+## Second historical research record — 2026-12-08
+- Previous deployment [48068516720](https://github.com/dvpot/BFL/actions/runs/48068516720) succeeded for f7f8ca5ace3c27f325ee6c487bec4cc26d62030e.
+- Completed [20261108T0400Z-retro](../site/data/windows/20261108T0400Z-retro.json), 2026-11-08 04:00–08:00 UTC. Validated 500 input and 16 target spot klines, with exact agreement between the final 16 input rows and the first window's archived target. Estimate frozen in Git object 9da4b67e914a7ddbe799eb716e79965a84cb862a at 2026-12-08T13:28:01.265Z; target retrieved at 2026-12-08T13:28:22.825Z. Prior retrospective error metrics were not used as historical features. OHLCV-only judgmental heuristic; not calibrated.
+- Window close MAE: AI 39.87 vs naive 60.85 USDT. RMSE: AI 50.35 vs naive 73.71 USDT.
+- Pooled 32 matched candles: MAE AI 70.29 vs naive 70.96; RMSE AI 90.57 vs naive 84.69 USDT. One MAE win per method; descriptive only, no skill claim.
+- Record/index/provenance verified from Git; previous record blob unchanged; 34/34 mock assertions passed again. Progress: 2/180 windows, 32/2880 candles. Real browser integration remains unverified.
+
 ## Next
-1. Reproduce test suite in Node and verify actual chart library rendering, network reconnect and recovery in a network-enabled browser.
-2. Continue the fixed historical sample in [RETROSPECTIVE_PLAN.md](RETROSPECTIVE_PLAN.md): next window 2026-11-08 04:00–08:00 UTC. Retrieve cutoff-only Binance plugin input; freeze estimate before target retrieval; validate, score, and append a new record. Do not change prior results.
+1. Verify actual chart library rendering, network reconnect and recovery in a network-enabled browser. Node CI test-and-deploy has succeeded.
+2. Continue the fixed historical sample in [RETROSPECTIVE_PLAN.md](RETROSPECTIVE_PLAN.md): next window 2026-11-08 08:00–12:00 UTC. Retrieve cutoff-only Binance plugin input; freeze estimate before target retrieval; validate, score, and append a new record. Do not change prior results.
 3. Check the deployed dashboard with real completed historical records and assess cumulative metrics.
 4. Prospective study remains disabled until sealed storage, independent pre-window commitments and delayed disclosure are independently verified.
