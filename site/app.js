@@ -3,7 +3,8 @@ const $ = id => document.getElementById(id);
 const api = "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=15m&limit=500";
 const interval = 900;
 const stream = "wss://data-stream.binance.vision/stream?streams=btcusdt@kline_15m/btcusdt@aggTrade";
-let records = new Map(), latest = [], selected = "", chart, observed, estimated;
+let records = new Map(), latest = [], chart, observed, estimated;
+let windowsBusy=false, initialMarketView=false;
 let ws=null, retry=null, retries=0, snapshotBusy=false, synced=false, lastKline=0, lastTrade=0, lastTradeId=-1, lastSuccess=null, generation=0, quoteFrame=0, pendingPrice=null, pendingKline=null, lastEvent=0;
 const now = () => Math.floor(Date.now()/1000);
 const {valid}=BFLResearch;
@@ -19,13 +20,20 @@ function metrics(rs) {
     "\n"+line("AI",a)+"\n"+line("Naive",b)+"\nHorizon close MAE (AI / Naive, USDT): "+hs.join(" · ");
 }
 function draw(fit=false) {
-  const r=records.get(selected);
-  const data=r?{actual:r.actual,estimated:r.estimated}:BFLResearch.overlay(pooled,latest);
+  const data=BFLResearch.overlay(pooled,latest);
+  const scale=chart.timeScale(),range=fit?null:scale.getVisibleRange();
   observed.setData(data.actual);
   estimated.setData(data.estimated);
   displayTail=data.actual.at(-1)?.time??-Infinity;
-  $("metrics").textContent=metrics(r?[r]:pooled)+(!r&&conflicts?"\n"+conflicts+" overlapping records excluded from pooled metrics; individual records remain available.":"");
-  if(fit&&data.actual.length)chart.timeScale().fitContent();
+  $("metrics").textContent=metrics(pooled)+(conflicts?"\n"+conflicts+" overlapping records excluded from aggregate; see repository archive.":"");
+  if(fit&&data.actual.length)scale.fitContent();
+  else if(range&&data.actual.length)scale.setVisibleRange(range);
+}
+function focusLive() {
+  if(!latest.length)return;
+  const from=latest[Math.max(0,latest.length-96)].time,to=latest.at(-1).time;
+  if(from<to)chart.timeScale().setVisibleRange({from,to});
+  else chart.timeScale().fitContent();
 }
 function quote(price,source,sourceTime) {
   pendingPrice={price,source,sourceTime};
@@ -60,12 +68,12 @@ async function snapshot(token) {
     const next=parseREST(await response.json());
     if(token!==generation)return false;
     if(next.at(-1).time>now())throw Error("Future REST candle");
-    const fit=!latest.length&&!pooled.length;
     latest=next;
     lastSuccess=Date.now();
     const stale=now()-(latest.at(-1).time+interval)>30;
     if(!lastTrade)quote(latest.at(-1).close,"REST candle close (may be provisional); candle open",latest.at(-1).time*1000);
-    if(!selected)draw(fit);
+    draw(false);
+    if(!initialMarketView){focusLive();initialMarketView=true;}
     if(stale){feed("Stale REST snapshot");return false;}
     $("error").textContent="";
     return true;
@@ -94,7 +102,7 @@ function applyKline(update) {
   }
   c.finalized=closed;
   lastEvent=eventTime;lastSuccess=Date.now();
-  if(!selected&&!archivedTimes.has(c.time)&&c.time>=displayTail){observed.update(c);displayTail=c.time;}
+  if(!archivedTimes.has(c.time)&&c.time>=displayTail){observed.update(c);displayTail=c.time;}
   feed("Live WebSocket");
 }
 function scheduleReconnect() {
@@ -159,24 +167,31 @@ function watchdog() {
   else if(synced&&(!lastTrade||Date.now()-lastTrade>15000))feed("Kline connected; trade quote stale");
 }
 async function loadWindows(){
+  if(windowsBusy)return;
+  windowsBusy=true;
   try{
-    const res=await fetch("data/index.json",{cache:"no-store"});if(!res.ok)throw Error("Index unavailable");
+    const res=await fetch("data/index.json",{cache:"no-store",signal:AbortSignal.timeout(8000)});if(!res.ok)throw Error("Index unavailable");
     const index=await res.json();if(index.schema_version!==1||!Array.isArray(index.windows))throw Error("Invalid index");
-    let skipped=0;
+    let skipped=0,added=0;
+    const seen=new Set();
     for(const id of index.windows){
-      if(typeof id!=="string"||!/^[0-9]{8}T[0-9]{4}Z(?:-[a-z0-9-]+)?$/.test(id)||records.has(id)){skipped++;continue;}
+      if(typeof id!=="string"||!/^[0-9]{8}T[0-9]{4}Z(?:-[a-z0-9-]+)?$/.test(id)||seen.has(id)){skipped++;continue;}
+      seen.add(id);
+      if(records.has(id))continue;
       try{
-        const resp=await fetch("data/windows/"+id+".json",{cache:"no-store"});if(!resp.ok)throw Error();
+        const resp=await fetch("data/windows/"+id+".json",{cache:"no-store",signal:AbortSignal.timeout(8000)});if(!resp.ok)throw Error();
         const r=await resp.json();if(!BFLResearch.completed(r,now())||r.id!==id)throw Error();
-        records.set(id,r);const option=document.createElement("option");option.value=id;option.textContent=new Date(r.window_start*1000).toISOString()+" · retrospective";$("window").append(option);
+        records.set(id,r);added++;
       }catch{skipped++;}
     }
+    const missing=[...records.keys()].filter(id=>!seen.has(id)).length;
     const partition=BFLResearch.partition(records.values());
     pooled=partition.included;conflicts=partition.conflicts.length;
     archivedTimes=new Set(pooled.flatMap(r=>r.actual.map(c=>c.time)));
-    $("study").textContent=records.size+" completed records"+(skipped?" · "+skipped+" invalid records skipped":"")+(conflicts?" · "+conflicts+" overlapping records excluded from aggregate":"");
-    if(!selected)draw(pooled.length>0);
-  }catch(e){$("study").textContent="Study index unavailable: "+e.message;}
+    $("study").textContent=pooled.length+" completed windows · "+pooled.length*16+" matched candles"+(skipped?" · "+skipped+" invalid/unavailable records skipped":"")+(conflicts?" · "+conflicts+" overlapping records excluded":"")+(missing?" · "+missing+" archived records absent from latest index; retained":"");
+    if(added||!latest.length)draw(!initialMarketView&&!latest.length);
+  }catch(e){$("study").textContent=records.size+" cached completed records · index refresh failed: "+e.message;}
+  finally{windowsBusy=false;}
 }
 function init(){
   if(!window.LightweightCharts){$("error").textContent="Chart library failed to load.";return;}
@@ -184,7 +199,8 @@ function init(){
   chart=LC.createChart($("chart"),{autoSize:true,layout:{background:{type:"solid",color:"#141d2b"},textColor:"#a9bbd2",attributionLogo:true},grid:{vertLines:{color:"#253247"},horzLines:{color:"#253247"}},timeScale:{timeVisible:true,secondsVisible:false},rightPriceScale:{borderColor:"#40516c"}});
   observed=chart.addSeries(LC.CandlestickSeries,{upColor:"#26a889",downColor:"#e05a63",borderVisible:false,wickUpColor:"#26a889",wickDownColor:"#e05a63"});
   estimated=chart.addSeries(LC.CandlestickSeries,{upColor:"rgba(65,130,255,0.06)",downColor:"rgba(255,165,70,0.06)",borderUpColor:"#83aaff",borderDownColor:"#ffad65",wickUpColor:"#83aaff",wickDownColor:"#ffad65",borderVisible:true,lastValueVisible:false,priceLineVisible:false});
-  $("window").addEventListener("change",()=>{selected=$("window").value;draw(true);});
-  loadWindows();connect();setInterval(watchdog,5000);
+  $("live").addEventListener("click",focusLive);
+  $("fit-all").addEventListener("click",()=>chart.timeScale().fitContent());
+  loadWindows();connect();setInterval(watchdog,5000);setInterval(loadWindows,60000);
 }
 init();

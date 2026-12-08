@@ -3,9 +3,9 @@
 <title>BTC Forecast Lab | Research dashboard</title><link rel="stylesheet" href="style.css">
 <script defer src="https://unpkg.com/lightweight-charts@5.0.9/dist/lightweight-charts.standalone.production.js"></script><script defer src="research.js"></script><script defer src="app.js"></script></head>
 <body><main><header><div><p class="eyebrow">BTC FORECAST LAB / RESEARCH ONLY</p><h1>BTC/USDT <span>15m · UTC</span></h1><p>Observed market data and completed research windows. Not a trading tool.</p></div><div class="quote"><small>Observed price / USDT</small><strong id="quote">—</strong><small id="quote-source">No quote received</small><small id="feed">Connecting to observed data</small></div></header>
-<section class="panel"><div class="toolbar"><label>View <select id="window"><option value="">All completed windows + recent market</option></select></label><span id="study">No completed research windows</span></div>
+<section class="panel"><div class="toolbar"><div class="chart-controls"><button type="button" id="live">Latest market</button><button type="button" id="fit-all">Fit all history</button></div><span id="study">No completed research windows</span></div>
 <div id="chart" aria-label="Observed and completed estimated candlesticks"></div>
-<div class="legend"><span class="actual">■ Observed OHLC</span><span class="estimate">□ Completed estimate</span><span>UTC · USDT</span></div>
+<div class="legend"><span class="actual">■ Observed OHLC</span><span class="estimate">□ Completed retrospective estimate</span><span>UTC · USDT · published records refresh every 60s</span></div>
 <p id="error" role="status"></p></section>
 <section class="panel metrics"><h2>Completed research metrics</h2><div id="metrics">No completed results yet.</div><p>Retrospective estimates are not evidence of prospective accuracy.</p></section>
 <footer>Read-only research · Source: Binance BTC/USDT spot public market data · Charting: <a href="https://www.tradingview.com/">TradingView Lightweight Charts™</a></footer></main></body></html>

@@ -14,7 +14,7 @@ async function runTests(coreSource,appSource) {
       model:"synthetic",methodology_version:"0.2",sources:["synthetic"],limitations:["not market data"],
       baseline_close:100,actual:series(false),estimated:series(true)};
   }
-  const a=record(start),b=record(start+14400),future=record(start+3*14400);
+  const a=record(start),b=record(start+14400),c=record(start+28800),future=record(start+3*14400);
   check("valid completed fixture",R.completed(a,sec()));
   check("future rejected",!R.completed(future,sec()));
   check("other kind rejected",!R.completed({...a,kind:"prospective"},sec()));
@@ -39,25 +39,28 @@ async function runTests(coreSource,appSource) {
   const els=new Map(),sockets=[],timers=[],frames=[],series=[];
   function el(k){if(!els.has(k))els.set(k,{textContent:"",value:"",children:[],append(x){this.children.push(x);},addEventListener(k,fn){this[k]=fn;}});return els.get(k);}
   const doc={getElementById:el,createElement:()=>({})};
-  const chart={addSeries(){const s={data:[],setData(x){this.data=[...x];},update(c){const t=this.data.at(-1);if(t&&t.time>c.time)throw Error("out of order chart update");if(t&&t.time===c.time)this.data[this.data.length-1]=c;else this.data.push(c);}};series.push(s);return s;},timeScale(){return {fitContent(){}};}};
+  let visibleRange=null,fitCount=0;
+  const chart={addSeries(){const s={data:[],setData(x){this.data=[...x];},update(c){const t=this.data.at(-1);if(t&&t.time>c.time)throw Error("out of order chart update");if(t&&t.time===c.time)this.data[this.data.length-1]=c;else this.data.push(c);}};series.push(s);return s;},timeScale(){return {fitContent(){fitCount++;},getVisibleRange(){return visibleRange;},setVisibleRange(r){visibleRange=r;}};}};
   const win={LightweightCharts:{createChart:()=>chart,CandlestickSeries:{}}};
   class WS{constructor(){this.readyState=0;sockets.push(this);}close(){this.readyState=3;this.onclose?.();}}
   class FakeDate extends Date{static now(){return clock;}}
   const row=t=>[t*1000,"100","103","99","101","10"];
   let tail=Math.floor(sec()/900)*900,rows=[row(tail-900),row(tail)],restCalls=0,fail=false;
-  const data=new Map([[a.id,a],[b.id,b],[future.id,future]]);
+  const data=new Map([[a.id,a],[b.id,b],[c.id,c],[future.id,future]]);
+  let indexIds=[a.id,b.id,future.id],indexFail=false,archiveFetches=0;
   const response=x=>({ok:true,json:async()=>x});
   async function fetchMock(url){
     if(url.startsWith("https://")){restCalls++;return fail?{ok:false,status:503}:response(rows);}
-    if(url==="data/index.json")return response({schema_version:1,windows:[a.id,b.id,future.id]});
+    if(url==="data/index.json")return indexFail?{ok:false,status:503}:response({schema_version:1,windows:indexIds});
+    archiveFetches++;
     const r=data.get(url.split("/").at(-1).replace(".json",""));return r?response(r):{ok:false,status:404};
   }
-  const app=new Function("BFLResearch","window","document","fetch","WebSocket","setInterval","setTimeout","requestAnimationFrame","Date","AbortSignal",appSource+"\nreturn {watchdog,parseREST};")(
+  const app=new Function("BFLResearch","window","document","fetch","WebSocket","setInterval","setTimeout","requestAnimationFrame","Date","AbortSignal",appSource+"\nreturn {watchdog,parseREST,loadWindows};")(
     R,win,doc,fetchMock,WS,()=>0,fn=>{timers.push(fn);return timers.length;},fn=>{frames.push(fn);return frames.length;},FakeDate,{timeout:()=>null});
   async function flush(){for(let i=0;i<30;i++)await Promise.resolve();while(frames.length)frames.shift()();}
   await flush();
   check("REST plus archive displayed",series[0].data.length===34&&series[1].data.length===32);
-  check("future record hidden",el("window").children.length===2&&el("study").textContent.includes("1 invalid"));
+  check("future record hidden",series[1].data.length===32&&el("study").textContent.includes("1 invalid"));
   check("pooled metrics displayed",el("metrics").textContent.includes("32 matched candles")&&el("metrics").textContent.includes("Naive"));
   check("REST fallback labelled",el("quote-source").textContent.includes("REST candle close"));
   let ws=sockets.at(-1);ws.readyState=1;await ws.onopen();await flush();
@@ -68,8 +71,16 @@ async function runTests(coreSource,appSource) {
   check("source timestamps displayed",el("quote-source").textContent.includes(new Date(clock).toISOString())&&el("feed").textContent.includes("kline event")&&el("feed").textContent.includes("received"));
   trade(90,9);await flush();check("old trade ignored",el("quote").textContent==="123.00");
   kline(tail,false,clock-1,"12");check("out-of-order kline ignored",series[0].data.at(-1).volume===11);
-  el("window").value=a.id;el("window").change();check("selected window isolated",series[0].data.length===16&&series[1].data.length===16);
-  el("window").value="";el("window").change();check("cumulative restored",series[0].data.length===34&&series[1].data.length===32);
+  const before=series.map(s=>s.data.length).join(",");
+  el("fit-all").click();check("fit all only changes zoom",fitCount>0&&series.map(s=>s.data.length).join(",")===before);
+  el("live").click();check("live zoom retains archive",visibleRange.to===tail&&series.map(s=>s.data.length).join(",")===before);
+  const savedRange={...visibleRange};indexIds=[a.id,b.id,c.id];
+  const priorFetches=archiveFetches;await app.loadWindows();await flush();
+  check("new completed window automatically appended",series[1].data.length===48&&el("metrics").textContent.includes("48 matched candles")&&archiveFetches===priorFetches+1);
+  check("refresh preserves viewport",JSON.stringify(visibleRange)===JSON.stringify(savedRange));
+  await app.loadWindows();check("no duplicate or redundant archive fetch",series[1].data.length===48&&archiveFetches===priorFetches+1);
+  indexFail=true;await app.loadWindows();check("index failure retains archive",series[1].data.length===48&&el("study").textContent.includes("refresh failed"));indexFail=false;
+  indexIds=[b.id,c.id];await app.loadWindows();check("missing archived record retained and flagged",series[1].data.length===48&&el("study").textContent.includes("retained"));indexIds=[a.id,b.id,c.id];
   clock+=900000;kline(tail,true);kline(tail+900,false);check("closed candle and successor",series[0].data.at(-1).time===tail+900&&ws.readyState===1);
   clock+=1800000;kline(tail+2700,false);check("gap reconnect",ws.readyState===3&&el("feed").textContent.includes("Disconnected")&&timers.length>0);
   const calls=restCalls;tail+=2700;rows=[row(tail-1800),row(tail-900),row(tail)];
