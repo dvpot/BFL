@@ -1,0 +1,560 @@
+{
+  "schema_version": 1,
+  "id": "20261108T0400Z-retro",
+  "kind": "retrospective",
+  "symbol": "BTCUSDT",
+  "interval_seconds": 900,
+  "window_start": 1794110400,
+  "window_end": 1794124800,
+  "data_cutoff": 1794110400,
+  "created_utc": "2026-12-08T13:28:01.265Z",
+  "completed_utc": "2026-12-08T13:28:22.825Z",
+  "model": "GPT-6.2",
+  "methodology_version": "0.2",
+  "sources": [
+    {
+      "role": "input",
+      "source": "Binance Spot GET /api/v3/klines via ChatGPT Binance plugin",
+      "path": "research/inputs/20261108T0400Z-retro.json",
+      "blob_sha": "0a3bb9c46d3a0cc2540350d9e374840deb78552d"
+    },
+    {
+      "role": "target",
+      "source": "Binance Spot GET /api/v3/klines via ChatGPT Binance plugin",
+      "path": "research/actual/20261108T0400Z-retro.json",
+      "request": {
+        "symbol": "BTCUSDT",
+        "interval": "15m",
+        "startTime": 1794110400000,
+        "endTime": 1794124799999,
+        "limit": 16,
+        "timeZone": "0"
+      },
+      "acquired_utc": "2026-12-08T13:28:22.825Z"
+    }
+  ],
+  "limitations": [
+    "Historical retrospective study; model hindsight/pretraining bias not eliminated.",
+    "Kline close timestamps precede cutoff; historical availability/latency not independently attested.",
+    "OHLCV only; no cutoff-verified macro, ETF, funding, liquidity, on-chain or news inputs.",
+    "Manually chosen path and ranges; no out-of-sample calibration. Flat closes are point estimates, not a claim of no price variation."
+  ],
+  "baseline_close": 75918.01,
+  "actual": [
+    {
+      "time": 1794110400,
+      "open": 75918.01,
+      "high": 75929.64,
+      "low": 75918,
+      "close": 75929.63,
+      "volume": 49.20327
+    },
+    {
+      "time": 1794111300,
+      "open": 75929.64,
+      "high": 75974.01,
+      "low": 75929.63,
+      "close": 75943.95,
+      "volume": 39.13429
+    },
+    {
+      "time": 1794112200,
+      "open": 75943.96,
+      "high": 75952.32,
+      "low": 75904.34,
+      "close": 75904.35,
+      "volume": 15.50624
+    },
+    {
+      "time": 1794113100,
+      "open": 75904.34,
+      "high": 75904.35,
+      "low": 75838.33,
+      "close": 75865.54,
+      "volume": 37.19135
+    },
+    {
+      "time": 1794114000,
+      "open": 75865.53,
+      "high": 75909.95,
+      "low": 75865.53,
+      "close": 75909.94,
+      "volume": 21.40691
+    },
+    {
+      "time": 1794114900,
+      "open": 75909.94,
+      "high": 75909.95,
+      "low": 75870.15,
+      "close": 75877.93,
+      "volume": 24.36825
+    },
+    {
+      "time": 1794115800,
+      "open": 75877.93,
+      "high": 75877.93,
+      "low": 75810.01,
+      "close": 75810.02,
+      "volume": 38.10629
+    },
+    {
+      "time": 1794116700,
+      "open": 75810.02,
+      "high": 75830.44,
+      "low": 75798.88,
+      "close": 75830.44,
+      "volume": 83.35509
+    },
+    {
+      "time": 1794117600,
+      "open": 75830.44,
+      "high": 75830.44,
+      "low": 75779.89,
+      "close": 75779.99,
+      "volume": 113.52123
+    },
+    {
+      "time": 1794118500,
+      "open": 75779.99,
+      "high": 75856.36,
+      "low": 75779.99,
+      "close": 75845.5,
+      "volume": 82.81334
+    },
+    {
+      "time": 1794119400,
+      "open": 75845.5,
+      "high": 75845.5,
+      "low": 75780,
+      "close": 75780.01,
+      "volume": 29.35464
+    },
+    {
+      "time": 1794120300,
+      "open": 75780.01,
+      "high": 75860.51,
+      "low": 75780,
+      "close": 75831.12,
+      "volume": 82.83882
+    },
+    {
+      "time": 1794121200,
+      "open": 75831.12,
+      "high": 75861.55,
+      "low": 75831.11,
+      "close": 75861.55,
+      "volume": 130.89577
+    },
+    {
+      "time": 1794122100,
+      "open": 75861.55,
+      "high": 75871.01,
+      "low": 75849.4,
+      "close": 75849.41,
+      "volume": 148.58655
+    },
+    {
+      "time": 1794123000,
+      "open": 75849.4,
+      "high": 75909.91,
+      "low": 75839.84,
+      "close": 75909.91,
+      "volume": 86.40504
+    },
+    {
+      "time": 1794123900,
+      "open": 75909.91,
+      "high": 76000.01,
+      "low": 75909.9,
+      "close": 75975.64,
+      "volume": 79.2559
+    }
+  ],
+  "estimated": [
+    {
+      "time": 1794110400,
+      "open": 75918.01,
+      "high": 75946.01,
+      "low": 75884,
+      "close": 75912
+    },
+    {
+      "time": 1794111300,
+      "open": 75912,
+      "high": 75940,
+      "low": 75878,
+      "close": 75906
+    },
+    {
+      "time": 1794112200,
+      "open": 75906,
+      "high": 75934,
+      "low": 75872,
+      "close": 75900
+    },
+    {
+      "time": 1794113100,
+      "open": 75900,
+      "high": 75928,
+      "low": 75866,
+      "close": 75894
+    },
+    {
+      "time": 1794114000,
+      "open": 75894,
+      "high": 75922,
+      "low": 75860,
+      "close": 75888
+    },
+    {
+      "time": 1794114900,
+      "open": 75888,
+      "high": 75916,
+      "low": 75854,
+      "close": 75882
+    },
+    {
+      "time": 1794115800,
+      "open": 75882,
+      "high": 75910,
+      "low": 75848,
+      "close": 75876
+    },
+    {
+      "time": 1794116700,
+      "open": 75876,
+      "high": 75904,
+      "low": 75842,
+      "close": 75870
+    },
+    {
+      "time": 1794117600,
+      "open": 75870,
+      "high": 75898,
+      "low": 75842,
+      "close": 75870
+    },
+    {
+      "time": 1794118500,
+      "open": 75870,
+      "high": 75898,
+      "low": 75842,
+      "close": 75870
+    },
+    {
+      "time": 1794119400,
+      "open": 75870,
+      "high": 75898,
+      "low": 75842,
+      "close": 75870
+    },
+    {
+      "time": 1794120300,
+      "open": 75870,
+      "high": 75898,
+      "low": 75842,
+      "close": 75870
+    },
+    {
+      "time": 1794121200,
+      "open": 75870,
+      "high": 75898,
+      "low": 75842,
+      "close": 75870
+    },
+    {
+      "time": 1794122100,
+      "open": 75870,
+      "high": 75898,
+      "low": 75842,
+      "close": 75870
+    },
+    {
+      "time": 1794123000,
+      "open": 75870,
+      "high": 75898,
+      "low": 75842,
+      "close": 75870
+    },
+    {
+      "time": 1794123900,
+      "open": 75870,
+      "high": 75898,
+      "low": 75842,
+      "close": 75870
+    }
+  ],
+  "estimate_path": "research/estimates/20261108T0400Z-retro.json",
+  "estimate_commit": "9da4b67e914a7ddbe799eb716e79965a84cb862a",
+  "method": "ChatGPT judgmental point-path heuristic; not trained or calibrated.",
+  "rationale": "The last close is near the preceding 4h high after a sharp local recovery, but 4h, 24h and 48h net changes are small; mean volume over the final hour is below the preceding 4h mean. Choose mild mean reversion toward the rounded 75870 level near the prior window open, not an extrapolation of the final rally. The eight-step path and 28 USDT wick offsets are explicit judgmental choices; resulting ranges are near the recent mean range and ATR. No evidence of calibrated predictability. The previous window's observed candles are eligible; its retrospectively created model error metrics were not used as historical features.",
+  "features": {
+    "last_close": 75918.01,
+    "ema20": 75808.89228659158,
+    "ema50": 75815.00246509055,
+    "rsi14": 60.594740550796296,
+    "atr14": 64.21555048204621,
+    "return_4h_pct": 0.06647108026907045,
+    "return_24h_pct": 0.03208436646748858,
+    "return_48h_pct": 0.0069817030639462985,
+    "high_4h": 75928.95,
+    "low_4h": 75655.76,
+    "mean_range_4h": 60.04125,
+    "median_range_4h": 52.315,
+    "mean_volume_1h": 44.501515,
+    "mean_volume_4h": 64.112541875
+  },
+  "metrics": {
+    "matched": 16,
+    "ai": {
+      "n": 16,
+      "closeMAE": 39.86937500000113,
+      "closeRMSE": 50.34634352413298,
+      "closeMAPE": 0.052557010631244024,
+      "directionAgreement": 25,
+      "highMAE": 37.03937500000029,
+      "lowMAE": 36.55624999999873,
+      "rangeCoverage": 25,
+      "closeBias": 11.441874999999527,
+      "horizons": [
+        {
+          "horizon": 1,
+          "n": 1,
+          "closeMAE": 17.630000000004657,
+          "closeRMSE": 17.630000000004657,
+          "closeBias": -17.630000000004657
+        },
+        {
+          "horizon": 2,
+          "n": 1,
+          "closeMAE": 37.94999999999709,
+          "closeRMSE": 37.94999999999709,
+          "closeBias": -37.94999999999709
+        },
+        {
+          "horizon": 3,
+          "n": 1,
+          "closeMAE": 4.350000000005821,
+          "closeRMSE": 4.350000000005821,
+          "closeBias": -4.350000000005821
+        },
+        {
+          "horizon": 4,
+          "n": 1,
+          "closeMAE": 28.460000000006403,
+          "closeRMSE": 28.460000000006403,
+          "closeBias": 28.460000000006403
+        },
+        {
+          "horizon": 5,
+          "n": 1,
+          "closeMAE": 21.94000000000233,
+          "closeRMSE": 21.94000000000233,
+          "closeBias": -21.94000000000233
+        },
+        {
+          "horizon": 6,
+          "n": 1,
+          "closeMAE": 4.070000000006985,
+          "closeRMSE": 4.070000000006985,
+          "closeBias": 4.070000000006985
+        },
+        {
+          "horizon": 7,
+          "n": 1,
+          "closeMAE": 65.97999999999593,
+          "closeRMSE": 65.97999999999593,
+          "closeBias": 65.97999999999593
+        },
+        {
+          "horizon": 8,
+          "n": 1,
+          "closeMAE": 39.55999999999767,
+          "closeRMSE": 39.55999999999767,
+          "closeBias": 39.55999999999767
+        },
+        {
+          "horizon": 9,
+          "n": 1,
+          "closeMAE": 90.00999999999476,
+          "closeRMSE": 90.00999999999476,
+          "closeBias": 90.00999999999476
+        },
+        {
+          "horizon": 10,
+          "n": 1,
+          "closeMAE": 24.5,
+          "closeRMSE": 24.5,
+          "closeBias": 24.5
+        },
+        {
+          "horizon": 11,
+          "n": 1,
+          "closeMAE": 89.99000000000524,
+          "closeRMSE": 89.99000000000524,
+          "closeBias": 89.99000000000524
+        },
+        {
+          "horizon": 12,
+          "n": 1,
+          "closeMAE": 38.88000000000466,
+          "closeRMSE": 38.88000000000466,
+          "closeBias": 38.88000000000466
+        },
+        {
+          "horizon": 13,
+          "n": 1,
+          "closeMAE": 8.44999999999709,
+          "closeRMSE": 8.44999999999709,
+          "closeBias": 8.44999999999709
+        },
+        {
+          "horizon": 14,
+          "n": 1,
+          "closeMAE": 20.589999999996508,
+          "closeRMSE": 20.589999999996508,
+          "closeBias": 20.589999999996508
+        },
+        {
+          "horizon": 15,
+          "n": 1,
+          "closeMAE": 39.91000000000349,
+          "closeRMSE": 39.91000000000349,
+          "closeBias": -39.91000000000349
+        },
+        {
+          "horizon": 16,
+          "n": 1,
+          "closeMAE": 105.63999999999942,
+          "closeRMSE": 105.63999999999942,
+          "closeBias": -105.63999999999942
+        }
+      ]
+    },
+    "naive": {
+      "n": 16,
+      "closeMAE": 60.8506249999964,
+      "closeRMSE": 73.71019769169976,
+      "closeMAPE": 0.08023852616342063,
+      "directionAgreement": 0,
+      "highMAE": 45.75999999999749,
+      "lowMAE": 76.64999999999691,
+      "rangeCoverage": 0,
+      "closeBias": 48.95187499999429,
+      "horizons": [
+        {
+          "horizon": 1,
+          "n": 1,
+          "closeMAE": 11.620000000009895,
+          "closeRMSE": 11.620000000009895,
+          "closeBias": -11.620000000009895
+        },
+        {
+          "horizon": 2,
+          "n": 1,
+          "closeMAE": 25.94000000000233,
+          "closeRMSE": 25.94000000000233,
+          "closeBias": -25.94000000000233
+        },
+        {
+          "horizon": 3,
+          "n": 1,
+          "closeMAE": 13.65999999998894,
+          "closeRMSE": 13.65999999998894,
+          "closeBias": 13.65999999998894
+        },
+        {
+          "horizon": 4,
+          "n": 1,
+          "closeMAE": 52.470000000001164,
+          "closeRMSE": 52.470000000001164,
+          "closeBias": 52.470000000001164
+        },
+        {
+          "horizon": 5,
+          "n": 1,
+          "closeMAE": 8.069999999992433,
+          "closeRMSE": 8.069999999992433,
+          "closeBias": 8.069999999992433
+        },
+        {
+          "horizon": 6,
+          "n": 1,
+          "closeMAE": 40.080000000001746,
+          "closeRMSE": 40.080000000001746,
+          "closeBias": 40.080000000001746
+        },
+        {
+          "horizon": 7,
+          "n": 1,
+          "closeMAE": 107.98999999999069,
+          "closeRMSE": 107.98999999999069,
+          "closeBias": 107.98999999999069
+        },
+        {
+          "horizon": 8,
+          "n": 1,
+          "closeMAE": 87.56999999999243,
+          "closeRMSE": 87.56999999999243,
+          "closeBias": 87.56999999999243
+        },
+        {
+          "horizon": 9,
+          "n": 1,
+          "closeMAE": 138.01999999998952,
+          "closeRMSE": 138.01999999998952,
+          "closeBias": 138.01999999998952
+        },
+        {
+          "horizon": 10,
+          "n": 1,
+          "closeMAE": 72.50999999999476,
+          "closeRMSE": 72.50999999999476,
+          "closeBias": 72.50999999999476
+        },
+        {
+          "horizon": 11,
+          "n": 1,
+          "closeMAE": 138,
+          "closeRMSE": 138,
+          "closeBias": 138
+        },
+        {
+          "horizon": 12,
+          "n": 1,
+          "closeMAE": 86.88999999999942,
+          "closeRMSE": 86.88999999999942,
+          "closeBias": 86.88999999999942
+        },
+        {
+          "horizon": 13,
+          "n": 1,
+          "closeMAE": 56.45999999999185,
+          "closeRMSE": 56.45999999999185,
+          "closeBias": 56.45999999999185
+        },
+        {
+          "horizon": 14,
+          "n": 1,
+          "closeMAE": 68.59999999999127,
+          "closeRMSE": 68.59999999999127,
+          "closeBias": 68.59999999999127
+        },
+        {
+          "horizon": 15,
+          "n": 1,
+          "closeMAE": 8.099999999991269,
+          "closeRMSE": 8.099999999991269,
+          "closeBias": 8.099999999991269
+        },
+        {
+          "horizon": 16,
+          "n": 1,
+          "closeMAE": 57.63000000000466,
+          "closeRMSE": 57.63000000000466,
+          "closeBias": -57.63000000000466
+        }
+      ]
+    }
+  }
+}
